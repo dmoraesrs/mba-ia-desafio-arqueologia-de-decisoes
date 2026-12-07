@@ -20,7 +20,7 @@ As fontes originais continuam intactas: código, `docs/ARQUITETURA.md`, `docs/po
 | Ferramenta | Papel |
 |------------|-------|
 | **Claude Code** (modelo Claude Opus, no terminal) | Agente principal: leu os rastros, rodou `git log`, `git show --stat` e os diffs dos commits, leu o código do HEAD, propôs a lista de decisões, redigiu as ADRs, o índice, o HLD, os diagramas e este README, e executou as conferências abaixo. |
-| **PlantUML** (imagem Docker oficial `plantuml/plantuml`, que empacota o `plantuml.jar`) | Não é IA: validou os três diagramas com o mesmo `-checkonly` do avaliador e gerou PNGs temporários para conferir o layout. |
+| **PlantUML** (imagem Docker oficial do PlantUML, que empacota o `plantuml.jar`) | Não é IA: validou os três diagramas com o mesmo `-checkonly` do avaliador e gerou PNGs temporários para conferir o layout. |
 | **Script de conferência em bash** (fora do repositório) | Não é IA: extrai todo hash e todo caminho citado entre crases nas ADRs e no HLD e confere com `git cat-file -e` e `git log main -- <caminho>`. Foi o principal detector de erro da IA. |
 
 Os plugins de ADR e de C4 do curso não foram usados: o gerador de ADRs traduz os status e a marcação Needs Input e não cita commits, e o de C4 parte de um FDD que este repositório não tem. As regras de formato foram dadas diretamente nos prompts.
